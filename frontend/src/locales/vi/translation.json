@@ -1,0 +1,83 @@
+{
+  "common": {
+    "language": "Ngôn ngữ",
+    "english": "English",
+    "vietnamese": "Tiếng Việt",
+    "save": "Lưu",
+    "cancel": "Hủy",
+    "delete": "Xóa",
+    "edit": "Chỉnh sửa",
+    "add": "Thêm",
+    "close": "Đóng",
+    "loading": "Đang tải...",
+    "error": "Lỗi",
+    "success": "Thành công",
+    "confirm": "Xác nhận",
+    "back": "Quay lại",
+    "next": "Tiếp theo",
+    "submit": "Gửi"
+  },
+  "navigation": {
+    "home": "Trang chủ",
+    "rooms": "Phòng",
+    "booking": "Đặt phòng",
+    "reviews": "Nhận xét",
+    "contact": "Liên hệ",
+    "admin": "Bảng điều khiển",
+    "profile": "Hồ sơ của tôi",
+    "logout": "Đăng xuất",
+    "login": "Đăng nhập"
+  },
+  "home": {
+    "welcome": "Chào mừng đến NgocLinh Hotel",
+    "description": "Chỗ ở sang trọng với dịch vụ đẳng cấp thế giới",
+    "featuredRooms": "Phòng nổi bật",
+    "bookNow": "Đặt ngay",
+    "viewAll": "Xem tất cả phòng"
+  },
+  "rooms": {
+    "title": "Các phòng của chúng tôi",
+    "filter": "Bộ lọc",
+    "roomType": "Loại phòng",
+    "price": "Giá",
+    "capacity": "Sức chứa",
+    "amenities": "Tiện nghi",
+    "details": "Chi tiết phòng",
+    "book": "Đặt phòng này",
+    "pricePerNight": "Giá mỗi đêm",
+    "guests": "Khách"
+  },
+  "booking": {
+    "title": "Đặt phòng",
+    "guestInformation": "Thông tin khách hàng",
+    "name": "Họ và tên",
+    "email": "Địa chỉ email",
+    "phone": "Số điện thoại",
+    "roomSelection": "Chọn phòng",
+    "checkInDate": "Ngày nhận phòng",
+    "checkOutDate": "Ngày trả phòng",
+    "rentType": "Loại thuê",
+    "fullDay": "Nguyên ngày",
+    "hourly": "Theo giờ",
+    "startTime": "Thời gian bắt đầu",
+    "durationHours": "Thời gian (giờ)",
+    "roomCount": "Số lượng phòng",
+    "notes": "Yêu cầu đặc biệt",
+    "totalPrice": "Tổng giá",
+    "confirmBooking": "Xác nhận đặt phòng",
+    "bookingConfirmed": "Đặt phòng thành công!",
+    "confirmationNumber": "Số xác nhận",
+    "printReceipt": "In biên lai"
+  },
+  "admin": {
+    "dashboard": "Bảng điều khiển Admin",
+    "bookings": "Đặt phòng",
+    "rooms": "Phòng",
+    "pricing": "Giá",
+    "exchangeRates": "Tỷ giá",
+    "roomService": "Dịch vụ phòng",
+    "reviews": "Nhận xét",
+    "reports": "Báo cáo",
+    "settings": "Cài đặt"
+  }
+}

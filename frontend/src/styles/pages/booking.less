@@ -1,0 +1,183 @@
+/* ===========================
+   BOOKING PAGE STYLES
+   =========================== */
+
+@import '../variables.less';
+@import '../mixins.less';
+
+.booking-page {
+  padding: @spacing-2xl @spacing-lg;
+  min-height: 100vh;
+
+  @media (max-width: @tablet) {
+    padding: @spacing-xl @spacing-md;
+  }
+
+  h1 {
+    text-align: center;
+    margin-bottom: @spacing-2xl;
+  }
+}
+
+.booking-form {
+  max-width: 700px;
+  margin: 0 auto;
+  background: @white;
+  padding: @spacing-2xl;
+  border-radius: @border-radius-lg;
+  box-shadow: @shadow-md;
+
+  @media (max-width: @tablet) {
+    padding: @spacing-lg;
+  }
+}
+
+.form-section {
+  margin-bottom: @spacing-2xl;
+
+  h2 {
+    font-size: @font-size-lg;
+    margin-bottom: @spacing-lg;
+    border-bottom: 2px solid @secondary-color;
+    padding-bottom: @spacing-md;
+  }
+
+  input,
+  select,
+  textarea {
+    width: 100%;
+    margin-bottom: @spacing-md;
+    padding: @spacing-md;
+    border: 1px solid @border-color;
+    border-radius: @border-radius-md;
+    font-size: @font-size-md;
+    font-family: @font-family;
+
+    &:focus {
+      border-color: @secondary-color;
+      box-shadow: 0 0 0 3px rgba(231, 76, 60, 0.1);
+      outline: none;
+    }
+  }
+}
+
+.rent-type-group {
+  display: flex;
+  gap: @spacing-lg;
+  margin-bottom: @spacing-md;
+
+  label {
+    display: flex;
+    align-items: center;
+    gap: @spacing-sm;
+    cursor: pointer;
+    font-weight: @font-weight-semi-bold;
+
+    input[type="radio"] {
+      width: auto;
+      margin: 0;
+      cursor: pointer;
+    }
+  }
+}
+
+.price-summary {
+  background: @light-bg;
+  padding: @spacing-lg;
+  border-radius: @border-radius-lg;
+  margin-bottom: @spacing-lg;
+  text-align: center;
+
+  h3 {
+    margin-bottom: @spacing-md;
+  }
+}
+
+.price-display {
+  font-size: @font-size-2xl;
+  font-weight: @font-weight-bold;
+  color: @secondary-color;
+}
+
+.submit-btn {
+  width: 100%;
+  padding: @spacing-lg;
+  background-color: @secondary-color;
+  color: @white;
+  border: none;
+  border-radius: @border-radius-md;
+  font-size: @font-size-lg;
+  font-weight: @font-weight-bold;
+  cursor: pointer;
+  transition: background-color @transition-default;
+
+  &:hover:not(:disabled) {
+    background-color: darken(@secondary-color, 10%);
+  }
+
+  &:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+  }
+}
+
+/* Confirmation Page */
+.booking-confirmation {
+  padding: @spacing-2xl @spacing-lg;
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.confirmation-card {
+  background: @white;
+  padding: @spacing-2xl;
+  border-radius: @border-radius-lg;
+  box-shadow: @shadow-lg;
+  max-width: 600px;
+  width: 100%;
+  text-align: center;
+
+  @media (max-width: @tablet) {
+    padding: @spacing-lg;
+  }
+}
+
+.success-title {
+  color: @success-color;
+  font-size: @font-size-2xl;
+  margin-bottom: @spacing-lg;
+}
+
+.confirmation-details {
+  background: @light-bg;
+  padding: @spacing-lg;
+  border-radius: @border-radius-md;
+  margin-bottom: @spacing-lg;
+  text-align: left;
+
+  p {
+    margin-bottom: @spacing-md;
+
+    strong {
+      color: @primary-color;
+    }
+  }
+}
+
+.back-home-btn {
+  background-color: @secondary-color;
+  color: @white;
+  padding: @spacing-md @spacing-2xl;
+  border: none;
+  border-radius: @border-radius-md;
+  font-size: @font-size-md;
+  font-weight: @font-weight-semi-bold;
+  cursor: pointer;
+  transition: background-color @transition-default;
+
+  &:hover {
+    background-color: darken(@secondary-color, 10%);
+  }
+}

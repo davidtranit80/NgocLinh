@@ -1,0 +1,83 @@
+/* ===========================
+   ROOMS PAGE STYLES
+   =========================== */
+
+@import '../variables.less';
+@import '../mixins.less';
+
+.rooms-page {
+  padding: @spacing-2xl @spacing-lg;
+
+  @media (max-width: @tablet) {
+    padding: @spacing-xl @spacing-md;
+  }
+
+  h1 {
+    text-align: center;
+    margin-bottom: @spacing-2xl;
+  }
+}
+
+.filters {
+  display: flex;
+  gap: @spacing-lg;
+  margin-bottom: @spacing-2xl;
+  background: @white;
+  padding: @spacing-lg;
+  border-radius: @border-radius-lg;
+  box-shadow: @shadow-sm;
+  flex-wrap: wrap;
+
+  @media (max-width: @tablet) {
+    flex-direction: column;
+  }
+}
+
+.filter-group {
+  flex: 1;
+  min-width: 200px;
+
+  label {
+    display: block;
+    margin-bottom: @spacing-sm;
+    font-weight: @font-weight-semi-bold;
+    color: @primary-color;
+  }
+
+  select {
+    width: 100%;
+    padding: @spacing-md;
+    border: 1px solid @border-color;
+    border-radius: @border-radius-md;
+    font-size: @font-size-md;
+    cursor: pointer;
+    transition: border-color @transition-default;
+
+    &:focus {
+      border-color: @secondary-color;
+      outline: none;
+    }
+  }
+}
+
+.rooms-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+  gap: @spacing-xl;
+
+  @media (max-width: @tablet) {
+    grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+    gap: @spacing-lg;
+  }
+
+  @media (max-width: @mobile) {
+    grid-template-columns: 1fr;
+  }
+}
+
+.loading {
+  text-align: center;
+  padding: @spacing-2xl;
+  font-size: @font-size-lg;
+  color: @text-light;
+}

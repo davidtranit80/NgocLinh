@@ -1,0 +1,132 @@
+/* ===========================
+   NAVBAR STYLES
+   =========================== */
+
+@import '../variables.less';
+
+.navbar {
+  background: linear-gradient(135deg, @primary-color, darken(@primary-color, 5%));
+  color: @white;
+  padding: @spacing-md @spacing-lg;
+  box-shadow: @shadow-md;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+}
+
+.navbar-container {
+  max-width: 1200px;
+  margin: 0 auto;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+}
+
+.navbar-logo {
+  font-size: @font-size-xl;
+  font-weight: @font-weight-bold;
+  color: @white;
+  transition: transform @transition-default;
+
+  &:hover {
+    transform: scale(1.05);
+  }
+
+  .logo-text {
+    background: linear-gradient(135deg, #3498db, #2ecc71);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+}
+
+.navbar-menu {
+  display: flex;
+  gap: @spacing-lg;
+  flex: 1;
+  justify-content: center;
+  margin: 0 @spacing-lg;
+
+  @media (max-width: 768px) {
+    display: none;
+  }
+}
+
+.nav-link {
+  color: @white;
+  font-weight: @font-weight-semi-bold;
+  transition: color @transition-default;
+
+  &:hover {
+    color: #3498db;
+  }
+}
+
+.navbar-controls {
+  display: flex;
+  gap: @spacing-md;
+  align-items: center;
+
+  @media (max-width: 768px) {
+    display: none;
+  }
+}
+
+.currency-badge {
+  background-color: rgba(255, 255, 255, 0.2);
+  color: @white;
+  border: 1px solid @white;
+  border-radius: @border-radius-md;
+  padding: @spacing-sm @spacing-md;
+  font-size: @font-size-sm;
+  cursor: default;
+  font-weight: @font-weight-semi-bold;
+}
+
+.language-toggle {
+  background-color: #3498db;
+  color: @white;
+  border: none;
+  padding: @spacing-sm @spacing-md;
+  border-radius: @border-radius-md;
+  font-weight: @font-weight-semi-bold;
+  cursor: pointer;
+  transition: background-color @transition-default;
+
+  &:hover {
+    background-color: darken(#3498db, 10%);
+  }
+}
+
+.admin-link {
+  background-color: @secondary-color;
+  color: @white;
+  padding: @spacing-sm @spacing-md;
+  border-radius: @border-radius-md;
+  font-weight: @font-weight-semi-bold;
+  transition: background-color @transition-default;
+
+  &:hover {
+    background-color: darken(@secondary-color, 10%);
+  }
+}
+
+.hamburger {
+  display: none;
+  flex-direction: column;
+  cursor: pointer;
+
+  @media (max-width: 768px) {
+    display: flex;
+  }
+
+  span {
+    width: 25px;
+    height: 3px;
+    background-color: @white;
+    margin: 5px 0;
+    border-radius: 2px;
+    transition: 0.3s;
+  }
+}

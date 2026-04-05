@@ -1,0 +1,83 @@
+{
+  "common": {
+    "language": "Language",
+    "english": "English",
+    "vietnamese": "Tiếng Việt",
+    "save": "Save",
+    "cancel": "Cancel",
+    "delete": "Delete",
+    "edit": "Edit",
+    "add": "Add",
+    "close": "Close",
+    "loading": "Loading...",
+    "error": "Error",
+    "success": "Success",
+    "confirm": "Confirm",
+    "back": "Back",
+    "next": "Next",
+    "submit": "Submit"
+  },
+  "navigation": {
+    "home": "Home",
+    "rooms": "Rooms",
+    "booking": "Booking",
+    "reviews": "Reviews",
+    "contact": "Contact",
+    "admin": "Admin Dashboard",
+    "profile": "My Profile",
+    "logout": "Logout",
+    "login": "Login"
+  },
+  "home": {
+    "welcome": "Welcome to NgocLinh Hotel",
+    "description": "Luxury accommodation with world-class service",
+    "featuredRooms": "Featured Rooms",
+    "bookNow": "Book Now",
+    "viewAll": "View All Rooms"
+  },
+  "rooms": {
+    "title": "Our Rooms",
+    "filter": "Filter",
+    "roomType": "Room Type",
+    "price": "Price",
+    "capacity": "Capacity",
+    "amenities": "Amenities",
+    "details": "Room Details",
+    "book": "Book This Room",
+    "pricePerNight": "Price per night",
+    "guests": "Guests"
+  },
+  "booking": {
+    "title": "Book a Room",
+    "guestInformation": "Guest Information",
+    "name": "Full Name",
+    "email": "Email Address",
+    "phone": "Phone Number",
+    "roomSelection": "Room Selection",
+    "checkInDate": "Check-in Date",
+    "checkOutDate": "Check-out Date",
+    "rentType": "Rent Type",
+    "fullDay": "Full Day",
+    "hourly": "Hourly",
+    "startTime": "Start Time",
+    "durationHours": "Duration (hours)",
+    "roomCount": "Number of Rooms",
+    "notes": "Special Requests",
+    "totalPrice": "Total Price",
+    "confirmBooking": "Confirm Booking",
+    "bookingConfirmed": "Booking Confirmed!",
+    "confirmationNumber": "Confirmation Number",
+    "printReceipt": "Print Receipt"
+  },
+  "admin": {
+    "dashboard": "Admin Dashboard",
+    "bookings": "Bookings",
+    "rooms": "Rooms",
+    "pricing": "Pricing",
+    "exchangeRates": "Exchange Rates",
+    "roomService": "Room Service",
+    "reviews": "Reviews",
+    "reports": "Reports",
+    "settings": "Settings"
+  }
+}
