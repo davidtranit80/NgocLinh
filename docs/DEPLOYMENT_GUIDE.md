@@ -48,6 +48,7 @@ chmod +x aws-deploy.sh
 ```
 
 The script will:
+
 - Create security group
 - Generate SSH key pair
 - Launch t2.micro EC2 instance
@@ -212,21 +213,21 @@ Create `cloudbuild.yaml`:
 
 ```yaml
 steps:
-  - name: 'gcr.io/cloud-builders/docker'
+  - name: "gcr.io/cloud-builders/docker"
     args:
-      - 'build'
-      - '-t'
-      - 'gcr.io/$PROJECT_ID/ngoclinhhotel-backend:latest'
-      - '-f'
-      - 'Dockerfile.backend'
-      - '.'
+      - "build"
+      - "-t"
+      - "gcr.io/$PROJECT_ID/ngoclinhhotel-backend:latest"
+      - "-f"
+      - "Dockerfile.backend"
+      - "."
 
-  - name: 'gcr.io/cloud-builders/docker'
+  - name: "gcr.io/cloud-builders/docker"
     args:
-      - 'push'
-      - 'gcr.io/$PROJECT_ID/ngoclinhhotel-backend:latest'
+      - "push"
+      - "gcr.io/$PROJECT_ID/ngoclinhhotel-backend:latest"
 
-  - name: 'gcr.io/cloud-builders/gke-deploy'
+  - name: "gcr.io/cloud-builders/gke-deploy"
     args:
       - run
       - --filename=k8s/
@@ -234,7 +235,7 @@ steps:
       - --location=us-central1
 
 images:
-  - 'gcr.io/$PROJECT_ID/ngoclinhhotel-backend:latest'
+  - "gcr.io/$PROJECT_ID/ngoclinhhotel-backend:latest"
 ```
 
 Deploy:
@@ -393,6 +394,7 @@ docker-compose up --build
 ### Nginx Not Proxying
 
 Check config:
+
 ```bash
 sudo nginx -t
 sudo systemctl restart nginx

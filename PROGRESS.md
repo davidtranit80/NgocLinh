@@ -13,6 +13,7 @@ NgocLinh Hotel is a modern, production-ready hotel booking system with a React-b
 ### Key Features Delivered ✅
 
 **Frontend (React + LESS)**:
+
 - ✅ Multi-language support (Vietnamese/English) with i18n
 - ✅ Dynamic currency conversion (USD ↔ VND)
 - ✅ Guest-facing pages: Home, Rooms, Booking, Contact, Room Details
@@ -24,6 +25,7 @@ NgocLinh Hotel is a modern, production-ready hotel booking system with a React-b
 - ✅ Mobile-first design (breakpoints: 480px, 768px, 1024px, 1440px)
 
 **Backend (Django + DRF)**:
+
 - ✅ 11 database models with relationships
 - ✅ 40+ REST API endpoints
 - ✅ JWT authentication for admin operations
@@ -33,6 +35,7 @@ NgocLinh Hotel is a modern, production-ready hotel booking system with a React-b
 - ✅ Admin login endpoint with token generation
 
 **DevOps & Deployment**:
+
 - ✅ Docker configuration (docker-compose, 2 Dockerfiles)
 - ✅ GitHub Actions CI/CD pipelines (4 workflows)
 - ✅ AWS EC2 deployment automation script
@@ -40,6 +43,7 @@ NgocLinh Hotel is a modern, production-ready hotel booking system with a React-b
 - ✅ Production-ready WSGI/ASGI setup
 
 **Documentation**:
+
 - ✅ SETUP_GUIDE.md (local development)
 - ✅ API_DOCUMENTATION.md (40+ endpoints)
 - ✅ DATABASE_SCHEMA.md (11 models, relationships)
@@ -50,6 +54,7 @@ NgocLinh Hotel is a modern, production-ready hotel booking system with a React-b
 ## 🎯 Completed Tasks (14 of 16)
 
 ### Phase 1: Project Setup ✅
+
 - [x] Initialize Git repository with main/develop/feature branches
 - [x] Create project folder structure
 - [x] Setup backend (Django, DRF, SQLite)
@@ -57,6 +62,7 @@ NgocLinh Hotel is a modern, production-ready hotel booking system with a React-b
 - [x] Configure environment variables
 
 ### Phase 2: Backend Development ✅
+
 - [x] Design and implement 11 database models
 - [x] Create DRF serializers with nested relationships
 - [x] Implement ViewSets with custom actions
@@ -67,6 +73,7 @@ NgocLinh Hotel is a modern, production-ready hotel booking system with a React-b
 - [x] Create admin login endpoint
 
 ### Phase 3: Frontend Development ✅
+
 - [x] Setup React with routing (React Router v6)
 - [x] Configure i18n (react-i18next) with auto-detection
 - [x] Create Axios API service with JWT interceptors
@@ -77,6 +84,7 @@ NgocLinh Hotel is a modern, production-ready hotel booking system with a React-b
 - [x] Create LESS styling system (variables, mixins, responsive)
 
 ### Phase 4: Styling & UX ✅
+
 - [x] Design LESS color scheme and typography
 - [x] Create responsive grid system
 - [x] Build reusable component styles
@@ -85,6 +93,7 @@ NgocLinh Hotel is a modern, production-ready hotel booking system with a React-b
 - [x] Dark theme foundation (ready for extension)
 
 ### Phase 5: Admin Dashboard ✅
+
 - [x] Admin login page with JWT authentication
 - [x] Dashboard home with stats cards
 - [x] Bookings management (CRUD, status updates)
@@ -94,6 +103,7 @@ NgocLinh Hotel is a modern, production-ready hotel booking system with a React-b
 - [x] Permission-based access control (foundation)
 
 ### Phase 6: DevOps & Documentation ✅
+
 - [x] Docker containerization (backend + frontend)
 - [x] Docker Compose orchestration
 - [x] GitHub Actions CI/CD pipelines
@@ -103,12 +113,14 @@ NgocLinh Hotel is a modern, production-ready hotel booking system with a React-b
 - [x] Deployment guide
 
 ### Phase 7: Translations ✅
+
 - [x] English (en) translation keys (200+ strings)
 - [x] Vietnamese (vi) translation keys (200+ strings)
 - [x] Admin-specific translations
 - [x] Contact/Room details translations
 
 ### Phase 8: Git Version Control ✅
+
 - [x] Initial commit (41 files, 4325 insertions)
 - [x] Admin dashboard commit (27 files, 4932 insertions)
 - [x] Guest pages commit (8 files, 1204 insertions)
@@ -118,6 +130,7 @@ NgocLinh Hotel is a modern, production-ready hotel booking system with a React-b
 ## 📋 Remaining Tasks (2 of 16)
 
 ### Testing Suite ⏳
+
 - [ ] Backend unit tests (models, serializers, views)
 - [ ] Backend integration tests (API endpoints)
 - [ ] Frontend component tests (React Testing Library)
@@ -126,6 +139,7 @@ NgocLinh Hotel is a modern, production-ready hotel booking system with a React-b
 - [ ] Coverage reporting (Target: 70%+ frontend, 80%+ backend)
 
 ### Advanced Features ⏳
+
 - [ ] Booking history and modification
 - [ ] Guest account/profile management
 - [ ] Admin analytics dashboard (revenue, occupancy)
@@ -216,6 +230,7 @@ NgocLinh/
 ## 🔑 Technology Stack
 
 **Frontend**:
+
 - React 18+ with React Router v6
 - LESS CSS preprocessor (variables, mixins, responsive)
 - react-i18next (i18n with auto-detection)
@@ -223,6 +238,7 @@ NgocLinh/
 - CSS Grid & Flexbox (mobile-first)
 
 **Backend**:
+
 - Django 4.2.11 + Django REST Framework 3.14.0
 - SQLite (development) / PostgreSQL (production)
 - JWT authentication (djangorestframework-simplejwt)
@@ -230,12 +246,14 @@ NgocLinh/
 - Gunicorn + Uvicorn
 
 **DevOps**:
+
 - Docker & Docker Compose
 - GitHub Actions (CI/CD)
 - AWS EC2 (deployment)
 - Let's Encrypt (SSL/TLS)
 
 **Languages**:
+
 - Bilingual: English (en) & Vietnamese (vi)
 - Bilingual currency: USD (en) & VND (vi)
 
@@ -244,12 +262,14 @@ NgocLinh/
 ## 📈 Metrics
 
 ### Code Volume
+
 - **Backend**: ~400 lines (models) + ~300 lines (serializers) + ~400 lines (views) + ~100 lines (notifications) = 1,200 LOC
 - **Frontend**: 15+ components/pages (~50-300 lines each) + 1,500+ LOC LESS styling = 5,000+ LOC
 - **Documentation**: 3,500+ lines (setup, API, schema, deployment guides)
 - **Total**: 10,000+ lines of code + documentation
 
 ### API Endpoints
+
 - 40+ REST endpoints covering:
   - Hotels (1), Rooms (5), Guests (3), Bookings (5)
   - Reviews (4), Room Service (4), Exchange Rates (3)
@@ -257,6 +277,7 @@ NgocLinh/
   - Admin Login (1)
 
 ### Database Models
+
 1. Hotel - Hotel information
 2. Amenity - Room features
 3. Room - Rooms with pricing and amenities
@@ -270,6 +291,7 @@ NgocLinh/
 11. AdminUser - Staff profiles
 
 ### Features
+
 - **Real-time**: Availability checking, price calculation
 - **Multi-language**: 300+ translation keys (en/vi)
 - **Multi-currency**: USD ↔ VND with admin rate management
@@ -282,6 +304,7 @@ NgocLinh/
 ## 🚀 Getting Started
 
 ### Prerequisites
+
 - Python 3.9+
 - Node.js 16+
 - Docker & Docker Compose
@@ -290,6 +313,7 @@ NgocLinh/
 ### Quick Start
 
 **Local Development**:
+
 ```bash
 # Backend
 cd backend
@@ -306,11 +330,13 @@ npm start
 ```
 
 **Docker**:
+
 ```bash
 docker-compose up
 ```
 
 **Deployment**:
+
 ```bash
 bash deployment/aws-deploy.sh
 ```
@@ -368,6 +394,7 @@ bash deployment/aws-deploy.sh
 ## 🎓 Next Steps
 
 ### For Testing (Recommended Priority: HIGH)
+
 1. Write backend unit tests for models and serializers
 2. Write backend integration tests for API endpoints
 3. Write React component tests
@@ -375,6 +402,7 @@ bash deployment/aws-deploy.sh
 5. Setup CI/CD integration with coverage reports
 
 ### For Advanced Features (Recommended Priority: MEDIUM)
+
 1. Build analytics dashboard (revenue, occupancy)
 2. Implement real-time notifications (WebSocket)
 3. Add guest account/profile system
@@ -382,6 +410,7 @@ bash deployment/aws-deploy.sh
 5. Implement advanced pricing rules
 
 ### For Production (Recommended Priority: HIGH)
+
 1. Setup email service (SendGrid/AWS SES)
 2. Configure SMS service (Twilio production)
 3. Setup production database (PostgreSQL)
@@ -394,6 +423,7 @@ bash deployment/aws-deploy.sh
 ## 📞 Support
 
 For questions or issues:
+
 - Review documentation in `/docs`
 - Check API endpoints in API_DOCUMENTATION.md
 - See deployment guide for production setup
@@ -404,6 +434,7 @@ For questions or issues:
 ## ✨ Highlights
 
 ### What Makes This Special
+
 - **Production-Ready**: Docker, CI/CD, AWS automation included
 - **Multi-Language**: Full Vietnamese/English support
 - **Admin Dashboard**: Complete booking and pricing management
@@ -419,4 +450,3 @@ For questions or issues:
 **Total Implementation Time**: ~12-16 hours of active development  
 **Ready for**: Local testing, Docker deployment, AWS production  
 **Next Major Release**: v1.1 (Testing suite + Advanced features)
-

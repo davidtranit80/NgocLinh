@@ -45,6 +45,7 @@ GET /hotels/
 ```
 
 Response:
+
 ```json
 {
   "count": 1,
@@ -81,11 +82,13 @@ GET /rooms/?room_type=double&ordering=price_base
 ```
 
 Query Parameters:
+
 - `room_type` - Filter by room type
 - `search` - Search by room number
 - `ordering` - Sort by field
 
 Response:
+
 ```json
 {
   "results": [
@@ -98,8 +101,8 @@ Response:
       "price_base": "100.00",
       "description": "Comfortable double room",
       "amenities": [
-        {"id": 1, "name": "Free WiFi"},
-        {"id": 2, "name": "Air Conditioning"}
+        { "id": 1, "name": "Free WiFi" },
+        { "id": 2, "name": "Air Conditioning" }
       ],
       "is_available": true,
       "image": "url/to/image.jpg"
@@ -115,11 +118,13 @@ GET /rooms/availability/?check_in=2026-04-10&check_out=2026-04-15&room_type=doub
 ```
 
 Query Parameters:
+
 - `check_in` - Check-in date (YYYY-MM-DD)
 - `check_out` - Check-out date (YYYY-MM-DD)
 - `room_type` - Filter by room type (optional)
 
 Response:
+
 ```json
 [
   {
@@ -181,6 +186,7 @@ Content-Type: application/json
 ```
 
 Response:
+
 ```json
 {
   "id": 1,
@@ -346,6 +352,7 @@ GET /exchange-rates/
 ```
 
 Response:
+
 ```json
 [
   {
@@ -435,6 +442,7 @@ GET /rooms/?page=1&limit=10
 ```
 
 Response includes:
+
 - `count` - Total number of items
 - `next` - URL to next page
 - `previous` - URL to previous page
@@ -443,6 +451,7 @@ Response includes:
 ## Rate Limiting
 
 API rate limits (to be configured):
+
 - Public endpoints: 100 requests per hour
 - Authenticated endpoints: 1000 requests per hour
 
@@ -451,11 +460,13 @@ API rate limits (to be configured):
 ### Complete Booking Flow
 
 1. Check room availability:
+
 ```bash
 curl "http://localhost:8000/api/rooms/availability/?check_in=2026-04-10&check_out=2026-04-15&room_type=double"
 ```
 
 2. Create booking:
+
 ```bash
 curl -X POST "http://localhost:8000/api/bookings/" \
   -H "Content-Type: application/json" \
@@ -473,6 +484,7 @@ curl -X POST "http://localhost:8000/api/bookings/" \
 ```
 
 3. Get booking confirmation:
+
 ```bash
 curl "http://localhost:8000/api/bookings/by_email/?email=john@example.com"
 ```
@@ -480,5 +492,6 @@ curl "http://localhost:8000/api/bookings/by_email/?email=john@example.com"
 ## Support
 
 For API issues or questions:
+
 - Email: api-support@ngoclinhhotel.com
 - Docs: https://docs.ngoclinhhotel.com

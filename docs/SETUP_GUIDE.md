@@ -74,6 +74,7 @@ python manage.py shell
 ```
 
 In the shell:
+
 ```python
 from api.models import Hotel, Room, Amenity
 
@@ -158,6 +159,7 @@ docker-compose up
 ```
 
 This will start:
+
 - Backend at `http://localhost:8000`
 - Frontend at `http://localhost:3000`
 
@@ -252,6 +254,7 @@ npm audit fix
 ## Development Workflow
 
 1. Create a feature branch:
+
    ```bash
    git checkout -b feature/your-feature-name
    ```
@@ -259,6 +262,7 @@ npm audit fix
 2. Make your changes
 
 3. Commit and push:
+
    ```bash
    git add .
    git commit -m "feat: Add your feature"

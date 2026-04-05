@@ -64,6 +64,7 @@ Room
 ```
 
 **Relationships**:
+
 - One-to-Many with Booking (through many-to-many)
 - One-to-Many with Review
 - One-to-Many with PricingRule
@@ -87,6 +88,7 @@ Guest
 ```
 
 **Relationships**:
+
 - One-to-Many with Booking
 - One-to-Many with Review
 - One-to-One with NotificationPreference
@@ -173,6 +175,7 @@ Booking
 ```
 
 **Relationships**:
+
 - Many-to-One with Guest
 - Many-to-Many with Room
 - One-to-Many with Review
@@ -262,7 +265,7 @@ AdminUser
 │ is_available     │        └─────────────────┘
 └──────────────────┘
        │
-       │ (1-to-M) 
+       │ (1-to-M)
        ├───→ PricingRule
        ├───→ Review
        └───→ Booking (M-to-M)
@@ -275,7 +278,7 @@ AdminUser
                     │
                     ├─ (1-to-1) → NotificationPreference
                     └─ (1-to-M) → Review
-                    
+
 ┌──────────────────────────────────────┐
 │       ExchangeRate                   │
 ├──────────────────────────────────────┤

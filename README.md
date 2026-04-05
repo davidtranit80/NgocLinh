@@ -21,6 +21,7 @@ A modern, full-stack hotel booking and management system with React frontend, Dj
 ## 🛠️ Tech Stack
 
 ### Frontend
+
 - **React** - UI framework
 - **LESS** - CSS preprocessing
 - **Axios** - HTTP client
@@ -28,6 +29,7 @@ A modern, full-stack hotel booking and management system with React frontend, Dj
 - **React Router** - Navigation
 
 ### Backend
+
 - **Django** - Web framework
 - **Django REST Framework** - REST API
 - **SQLite** - Database
@@ -35,6 +37,7 @@ A modern, full-stack hotel booking and management system with React frontend, Dj
 - **JWT** - Authentication
 
 ### DevOps
+
 - **Docker** - Containerization
 - **GitHub Actions** - CI/CD
 - **Let's Encrypt** - SSL/TLS
@@ -43,6 +46,7 @@ A modern, full-stack hotel booking and management system with React frontend, Dj
 ## 📋 Quick Start
 
 ### Prerequisites
+
 - Python 3.9+
 - Node.js 16+
 - npm/pip
@@ -51,6 +55,7 @@ A modern, full-stack hotel booking and management system with React frontend, Dj
 ### Development Setup
 
 #### 1. Backend Setup
+
 ```bash
 cd backend
 python -m venv venv
@@ -62,6 +67,7 @@ python manage.py runserver
 ```
 
 #### 2. Frontend Setup
+
 ```bash
 cd frontend
 npm install
@@ -102,11 +108,13 @@ NgocLinh/
 Create `.env` files based on `.env.example` for both backend and frontend with your configuration.
 
 ### Using Docker
+
 ```bash
 docker-compose up
 ```
 
 ### Manual Deployment (AWS/Google Cloud)
+
 See [DEPLOYMENT_GUIDE.md](docs/DEPLOYMENT_GUIDE.md) for detailed instructions.
 
 ## 📚 Documentation
@@ -144,6 +152,7 @@ The project uses GitHub Actions for continuous integration and deployment:
 ## 📊 Admin Dashboard
 
 The admin dashboard provides:
+
 - Booking management (create, update, delete)
 - Room and pricing management
 - Exchange rate management
@@ -155,6 +164,7 @@ The admin dashboard provides:
 ## 🛎️ Room Service
 
 Guests can request services including:
+
 - Food and beverage delivery
 - Cleaning and housekeeping
 - Maintenance and repairs
@@ -172,6 +182,7 @@ Language preference is stored per user and automatically applied across the appl
 ## 📱 Notifications
 
 The system sends notifications via:
+
 - Email (SMTP)
 - SMS (Twilio)
 
@@ -182,12 +193,14 @@ Guests can configure notification preferences during booking or in their account
 Run tests with:
 
 **Backend:**
+
 ```bash
 cd backend
 python manage.py test
 ```
 
 **Frontend:**
+
 ```bash
 cd frontend
 npm test
@@ -196,6 +209,7 @@ npm test
 ## 📞 Support
 
 For issues, feature requests, or questions:
+
 1. Check existing [issues](https://github.com/yourusername/NgocLinh/issues)
 2. Create a new issue with detailed description
 3. Contact development team

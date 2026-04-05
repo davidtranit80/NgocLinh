@@ -9,6 +9,7 @@
 ## 📋 Project Overview
 
 NgocLinh Hotel is a full-stack hotel booking and management system featuring:
+
 - Modern React frontend with LESS styling
 - Django REST API backend with SQLite database
 - Multi-language support (Vietnamese/English) with dynamic pricing (VND/USD)
@@ -18,6 +19,7 @@ NgocLinh Hotel is a full-stack hotel booking and management system featuring:
 - Email and SMS notifications via SMTP and Twilio
 
 ### Tech Stack
+
 - **Frontend:** React, LESS, Axios, react-i18next
 - **Backend:** Django, Django REST Framework, SQLite
 - **Source Control:** GitHub with CI/CD (GitHub Actions)
@@ -29,6 +31,7 @@ NgocLinh Hotel is a full-stack hotel booking and management system featuring:
 ## ✅ Finalized Requirements
 
 ### Core Features
+
 - [x] Guest booking without login requirement
 - [x] Optional guest account registration for booking history
 - [x] Multi-language (Vietnamese/English)
@@ -45,6 +48,7 @@ NgocLinh Hotel is a full-stack hotel booking and management system featuring:
 - [x] CI/CD pipeline (test → build → manual approval for deploy)
 
 ### Admin Capabilities
+
 - [x] Modify existing bookings (details, status, guest information)
 - [x] Manage room base prices
 - [x] Set seasonal pricing (date ranges with custom prices)
@@ -115,6 +119,7 @@ NgocLinh Hotel is a full-stack hotel booking and management system featuring:
 ## 🗄️ Database Schema
 
 ### Models
+
 1. **Hotel** - Hotel information and metadata
 2. **Room** - Room details, pricing, amenities
 3. **Guest** - Guest information (name, email, phone, account data)
@@ -131,28 +136,33 @@ NgocLinh Hotel is a full-stack hotel booking and management system featuring:
 ## 🎯 Implementation Phases
 
 ### Phase 1: Backend Setup (Tasks 1-3)
+
 - Django project initialization
 - Database models definition
 - REST API endpoints
 
 ### Phase 2: Frontend Setup (Tasks 4-8)
+
 - React project scaffolding
 - i18n configuration
 - Component structure
 - LESS styling system
 
 ### Phase 3: Core Features (Tasks 9-11)
+
 - Booking form with dynamic pricing
 - Admin dashboard
 - Notification system
 
 ### Phase 4: DevOps & Deployment (Tasks 12-15)
+
 - Docker containerization
 - GitHub Actions CI/CD
 - HTTPS configuration
 - Deployment scripts
 
 ### Phase 5: Testing & Documentation (Tasks 16)
+
 - Unit and integration tests
 - API documentation
 - Setup and deployment guides
@@ -162,6 +172,7 @@ NgocLinh Hotel is a full-stack hotel booking and management system featuring:
 ## 📝 API Endpoints
 
 ### Public Endpoints
+
 - `GET /api/rooms/` - List all rooms
 - `GET /api/rooms/<id>/` - Get room details
 - `GET /api/rooms/availability/` - Check availability
@@ -172,10 +183,12 @@ NgocLinh Hotel is a full-stack hotel booking and management system featuring:
 - `POST /api/guests/login/` - Guest login
 
 ### Room Service Endpoints
+
 - `POST /api/room-service-requests/` - Submit request
 - `GET /api/room-service-requests/` - List requests (guest or admin)
 
 ### Admin Endpoints (Require Authentication)
+
 - `PUT /api/bookings/<id>/` - Update booking
 - `DELETE /api/bookings/<id>/` - Cancel booking
 - `POST /api/rooms/` - Create room
@@ -202,10 +215,12 @@ NgocLinh Hotel is a full-stack hotel booking and management system featuring:
 ## 🌐 Multi-Language & Currency
 
 ### Supported Languages
+
 - **Vietnamese (vi):** Currency in VND
 - **English (en):** Currency in USD
 
 ### Exchange Rate Management
+
 - Admin can manually update VND/USD rates
 - Rates stored in database with timestamps
 - Automatic currency conversion on frontend based on language selection
@@ -215,17 +230,20 @@ NgocLinh Hotel is a full-stack hotel booking and management system featuring:
 ## 📬 Notification System
 
 ### Email Notifications
+
 - Booking confirmations
 - Booking modifications
 - Room service updates
 - Admin booking alerts
 
 ### SMS Notifications (Twilio)
+
 - Booking confirmations (if opted in)
 - Room service updates (if opted in)
 - Admin alerts for room service requests
 
 ### Templates
+
 - Bilingual support (Vietnamese/English)
 - Dynamic content (guest name, booking details, etc.)
 
@@ -234,12 +252,14 @@ NgocLinh Hotel is a full-stack hotel booking and management system featuring:
 ## 🧪 Testing Strategy
 
 ### Backend Testing
+
 - Unit tests for models and serializers
 - Integration tests for API endpoints
 - Permission and authentication tests
 - 80%+ code coverage target
 
 ### Frontend Testing
+
 - Component unit tests (Jest/Vitest)
 - Integration tests for user flows
 - E2E tests (Cypress)
@@ -250,6 +270,7 @@ NgocLinh Hotel is a full-stack hotel booking and management system featuring:
 ## 🚀 CI/CD Pipeline
 
 ### GitHub Actions Workflows
+
 1. **Backend Tests** (on PR)
    - Run Django tests
    - Flake8 linting
@@ -277,15 +298,18 @@ NgocLinh Hotel is a full-stack hotel booking and management system featuring:
 ## 📦 Deployment
 
 ### Hosting Options
+
 - **AWS Free Tier:** EC2 + RDS/SQLite
 - **Google Cloud Free Tier:** Compute Engine + Cloud SQL
 
 ### SSL/TLS
+
 - Let's Encrypt certificates (free)
 - Auto-renewal configuration
 - HTTPS-only enforcement in production
 
 ### Environment Management
+
 - `.env` files for configuration
 - Separate dev/staging/production settings
 - Secrets management best practices
@@ -305,12 +329,14 @@ NgocLinh Hotel is a full-stack hotel booking and management system featuring:
 ## 🔄 Git Workflow
 
 ### Branch Strategy
+
 - `main` - Production-ready code
 - `develop` - Staging/pre-production
 - `feature/*` - Feature branches (create from develop)
 - `bugfix/*` - Bug fix branches (create from develop)
 
 ### Commit Conventions
+
 ```
 feat: Add new feature
 fix: Fix bug
@@ -326,6 +352,7 @@ chore: Maintenance tasks
 ## 🎨 Frontend Components
 
 ### Pages (15+)
+
 - HomePage
 - RoomsPage (with filters and search)
 - RoomDetailPage (with reviews and booking button)
@@ -343,6 +370,7 @@ chore: Maintenance tasks
 - ContactPage
 
 ### Components (20+)
+
 - Navbar (with language switcher and currency display)
 - Footer
 - RoomCard
@@ -361,6 +389,7 @@ chore: Maintenance tasks
 ## 🎨 LESS Styling System
 
 ### Structure
+
 - `variables.less` - Colors, fonts, spacing, breakpoints
 - `mixins.less` - Reusable styles
 - `global.less` - Reset and base styles
@@ -368,6 +397,7 @@ chore: Maintenance tasks
 - `pages/` - Page-specific styles
 
 ### Design Principles
+
 - Mobile-first responsive design
 - Consistent color scheme (Vietnamese inspiration)
 - Professional hotel aesthetic
@@ -378,6 +408,7 @@ chore: Maintenance tasks
 ## 📊 Admin Features
 
 ### Booking Management
+
 - View all bookings with filters
 - Edit booking details (room, dates, guest info)
 - Change booking status (confirmed, cancelled, checked-in, checked-out)
@@ -385,6 +416,7 @@ chore: Maintenance tasks
 - View booking history and revenue
 
 ### Room Management
+
 - Create/edit room details
 - Manage amenities and images
 - Set base prices
@@ -393,24 +425,28 @@ chore: Maintenance tasks
 - Track pricing history
 
 ### Exchange Rate Management
+
 - View current VND/USD rates
 - Manually update rates
 - Timestamp tracking
 - View rate history
 
 ### Room Service Management
+
 - View all service requests
 - Update request status
 - Send notifications to guests
 - Track completion times
 
 ### Reviews Management
+
 - View all guest reviews
 - Approve/reject reviews
 - Delete inappropriate reviews
 - View rating statistics
 
 ### Analytics & Reporting
+
 - Booking statistics
 - Revenue reports by date/room
 - Occupancy rates
@@ -424,6 +460,7 @@ chore: Maintenance tasks
 ### Environment Variables
 
 #### Backend (.env)
+
 ```
 DEBUG=False
 SECRET_KEY=your-secret-key
@@ -449,6 +486,7 @@ CSRF_COOKIE_SECURE=True
 ```
 
 #### Frontend (.env)
+
 ```
 REACT_APP_API_URL=http://localhost:8000
 REACT_APP_ENVIRONMENT=development
@@ -459,12 +497,14 @@ REACT_APP_ENVIRONMENT=development
 ## 🚀 Getting Started
 
 ### Prerequisites
+
 - Python 3.9+
 - Node.js 16+
 - pip and npm
 - Git
 
 ### Quick Start
+
 1. Clone repository
 2. Copy `.env.example` to `.env` and configure
 3. Backend: `cd backend && pip install -r requirements.txt && python manage.py migrate`
