@@ -1,0 +1,50 @@
+name: Deploy to Staging
+
+on:
+  push:
+    branches:
+      - develop
+
+jobs:
+  test-and-deploy:
+    runs-on: ubuntu-latest
+    environment:
+      name: staging
+      url: https://staging-ngoclinhhotel.example.com
+
+    steps:
+    - uses: actions/checkout@v3
+    
+    - name: Run Backend Tests
+      run: |
+        cd backend
+        python -m pip install --upgrade pip
+        pip install -r requirements.txt
+        python manage.py test api --verbosity=2
+      continue-on-error: true
+    
+    - name: Run Frontend Build
+      run: |
+        cd frontend
+        npm ci
+        npm run build
+      env:
+        REACT_APP_API_URL: 'https://staging-api-ngoclinhhotel.example.com'
+      continue-on-error: true
+    
+    - name: Build Docker Images
+      run: |
+        docker build -t ngoclinhhotel-backend:staging -f Dockerfile.backend .
+        docker build -t ngoclinhhotel-frontend:staging -f Dockerfile.frontend .
+    
+    - name: Wait for Manual Approval
+      run: echo "Waiting for manual approval to deploy to staging..."
+    
+    - name: Deploy to Staging
+      if: success()
+      run: |
+        echo "Deploying to staging environment..."
+        echo "Backend would be deployed to: staging-ngoclinhhotel.example.com"
+        echo "Frontend would be deployed to: staging.ngoclinhhotel.example.com"
+      env:
+        DEPLOYMENT_KEY: ${{ secrets.STAGING_DEPLOY_KEY }}

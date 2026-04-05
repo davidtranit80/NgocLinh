@@ -13,7 +13,7 @@ router.register(r'rooms', views.RoomViewSet, basename='room')
 router.register(r'guests', views.GuestViewSet, basename='guest')
 router.register(r'bookings', views.BookingViewSet, basename='booking')
 router.register(r'reviews', views.ReviewViewSet, basename='review')
-router.register(r'room-service-requests', views.RoomServiceRequestViewSet, basename='room-service-request')
+router.register(r'room-service', views.RoomServiceRequestViewSet, basename='room-service')
 router.register(r'exchange-rates', views.ExchangeRateViewSet, basename='exchange-rate')
 router.register(r'pricing-rules', views.PricingRuleViewSet, basename='pricing-rule')
 router.register(r'notification-preferences', views.NotificationPreferenceViewSet, basename='notification-preference')
@@ -22,4 +22,6 @@ app_name = 'api'
 
 urlpatterns = [
     path('', include(router.urls)),
+    path('admin/login/', views.admin_login, name='admin-login'),
 ]
+

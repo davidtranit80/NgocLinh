@@ -2,10 +2,12 @@
 Views and ViewSets for the Hotel Booking API
 """
 from rest_framework import viewsets, status, permissions
-from rest_framework.decorators import action
+from rest_framework.decorators import action, api_view
 from rest_framework.response import Response
 from rest_framework.filters import SearchFilter, OrderingFilter
 from rest_framework_simplejwt.views import TokenObtainPairView
+from rest_framework_simplejwt.tokens import RefreshToken
+from django.contrib.auth import authenticate
 from django.utils import timezone
 from django.db.models import Q
 from datetime import datetime, timedelta
@@ -21,6 +23,7 @@ from .serializers import (
     PricingRuleSerializer, AdminUserSerializer, GuestDetailSerializer,
     NotificationPreferenceSerializer
 )
+
 
 
 # =======================
@@ -382,3 +385,53 @@ class NotificationPreferenceViewSet(viewsets.ModelViewSet):
                 {'error': 'Guest not found'},
                 status=status.HTTP_404_NOT_FOUND
             )
+
+
+# =======================
+# ADMIN AUTHENTICATION
+# =======================
+@api_view(['POST'])
+def admin_login(request):
+    """
+    Admin login endpoint
+    POST: {email, password}
+    Returns: {token, email, name, role}
+    """
+    email = request.data.get('email')
+    password = request.data.get('password')
+
+    if not email or not password:
+        return Response(
+            {'detail': 'Email and password required'},
+            status=status.HTTP_400_BAD_REQUEST
+        )
+
+    try:
+        # Find admin user by email
+        admin_user = AdminUser.objects.get(email=email)
+        
+        # Verify password
+        if not admin_user.check_password(password):
+            return Response(
+                {'detail': 'Invalid credentials'},
+                status=status.HTTP_401_UNAUTHORIZED
+            )
+
+        # Generate JWT token
+        refresh = RefreshToken()
+        refresh['email'] = admin_user.email
+        refresh['role'] = admin_user.role
+
+        return Response({
+            'token': str(refresh.access_token),
+            'refresh': str(refresh),
+            'email': admin_user.email,
+            'name': admin_user.name,
+            'role': admin_user.role,
+        })
+    except AdminUser.DoesNotExist:
+        return Response(
+            {'detail': 'Admin user not found'},
+            status=status.HTTP_401_UNAUTHORIZED
+        )
+
