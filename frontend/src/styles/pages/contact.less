@@ -1,0 +1,244 @@
+// Contact Page Styles
+@import '../../variables.less';
+@import '../../mixins.less';
+
+.contact-page {
+  padding: @spacing-xl 0;
+
+  .page-header {
+    background: linear-gradient(135deg, @primary-color, @secondary-color);
+    color: white;
+    padding: @spacing-xl;
+    text-align: center;
+
+    h1 {
+      margin: 0 0 @spacing-md 0;
+      font-size: @font-size-xl;
+    }
+
+    p {
+      margin: 0;
+      font-size: @font-size-lg;
+      opacity: 0.9;
+    }
+  }
+
+  .contact-container {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: @spacing-xl;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: @spacing-xl;
+
+    @media (max-width: @breakpoint-tablet) {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  .contact-info {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: @spacing-lg;
+  }
+
+  .info-card {
+    background: white;
+    padding: @spacing-lg;
+    border-radius: @border-radius;
+    box-shadow: @shadow-sm;
+    border-left: 4px solid @primary-color;
+    transition: all 0.3s ease;
+
+    &:hover {
+      transform: translateY(-2px);
+      box-shadow: @shadow-md;
+    }
+
+    .icon {
+      font-size: 2rem;
+      margin-bottom: @spacing-md;
+    }
+
+    h3 {
+      margin: 0 0 @spacing-md 0;
+      color: @primary-color;
+    }
+
+    p {
+      margin: @spacing-sm 0;
+      color: @text-primary;
+
+      &.highlight {
+        font-weight: 600;
+        color: @secondary-color;
+      }
+    }
+  }
+
+  .contact-form-section {
+    background: white;
+    padding: @spacing-lg;
+    border-radius: @border-radius;
+    box-shadow: @shadow-sm;
+
+    h2 {
+      margin: 0 0 @spacing-lg 0;
+      color: @primary-color;
+    }
+  }
+
+  .success-message {
+    background: #efe;
+    color: @success-color;
+    padding: @spacing-md;
+    border-radius: @border-radius;
+    margin-bottom: @spacing-lg;
+    border-left: 4px solid @success-color;
+  }
+
+  .error-message {
+    background: #fee;
+    color: @danger-color;
+    padding: @spacing-md;
+    border-radius: @border-radius;
+    margin-bottom: @spacing-lg;
+    border-left: 4px solid @danger-color;
+  }
+
+  .contact-form {
+    margin-bottom: @spacing-xl;
+
+    .form-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: @spacing-lg;
+
+      @media (max-width: @breakpoint-mobile) {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .form-group {
+      margin-bottom: @spacing-lg;
+
+      &.full-width {
+        grid-column: 1 / -1;
+      }
+
+      label {
+        display: block;
+        margin-bottom: @spacing-sm;
+        font-weight: 600;
+        color: @primary-color;
+      }
+
+      input, textarea {
+        width: 100%;
+        padding: @spacing-sm @spacing-md;
+        border: 1px solid #ddd;
+        border-radius: @border-radius;
+        font-family: inherit;
+        font-size: @font-size-base;
+        transition: all 0.3s ease;
+
+        &:focus {
+          outline: none;
+          border-color: @primary-color;
+          box-shadow: 0 0 0 3px rgba(44, 62, 80, 0.1);
+        }
+
+        &:disabled {
+          background: #f5f5f5;
+          cursor: not-allowed;
+        }
+      }
+
+      textarea {
+        resize: vertical;
+        min-height: 120px;
+      }
+    }
+
+    .btn {
+      width: 100%;
+      padding: @spacing-md;
+      background: @primary-color;
+      color: white;
+      border: none;
+      border-radius: @border-radius;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.3s ease;
+
+      &:hover:not(:disabled) {
+        background: darken(@primary-color, 10%);
+        transform: translateY(-2px);
+      }
+
+      &:disabled {
+        opacity: 0.6;
+        cursor: not-allowed;
+      }
+    }
+  }
+
+  .follow-us {
+    border-top: 1px solid #eee;
+    padding-top: @spacing-lg;
+
+    h3 {
+      margin: 0 0 @spacing-md 0;
+      color: @primary-color;
+    }
+
+    .social-links {
+      display: flex;
+      gap: @spacing-md;
+      flex-wrap: wrap;
+
+      .social-link {
+        padding: @spacing-sm @spacing-md;
+        background: @light-bg;
+        color: @primary-color;
+        border: 1px solid #ddd;
+        border-radius: @border-radius;
+        text-decoration: none;
+        transition: all 0.3s ease;
+
+        &:hover {
+          background: @primary-color;
+          color: white;
+          transform: translateY(-2px);
+        }
+      }
+    }
+  }
+
+  .map-section {
+    margin-top: @spacing-xl;
+    padding: @spacing-xl;
+    background: @light-bg;
+
+    h2 {
+      text-align: center;
+      color: @primary-color;
+      margin-bottom: @spacing-lg;
+    }
+
+    .map-placeholder {
+      max-width: 1200px;
+      margin: 0 auto;
+      height: 400px;
+      background: white;
+      border-radius: @border-radius;
+      .flex-center();
+      border: 2px dashed #ddd;
+
+      p {
+        font-size: @font-size-lg;
+        color: @text-secondary;
+      }
+    }
+  }
+}

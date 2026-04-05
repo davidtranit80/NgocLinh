@@ -7,10 +7,12 @@ import './i18n';
 import Navbar from './components/Navbar';
 import Footer from './components/Footer';
 
-// Pages
+// Pages - Guest
 import HomePage from './pages/HomePage';
 import RoomsPage from './pages/RoomsPage';
 import BookingPage from './pages/BookingPage';
+import ContactPage from './pages/ContactPage';
+import RoomDetailsPage from './pages/RoomDetailsPage';
 
 // Admin Pages
 import AdminLoginPage from './pages/AdminLoginPage';
@@ -50,7 +52,9 @@ function App() {
           <Routes>
             <Route path="/" element={<HomePage />} />
             <Route path="/rooms" element={<RoomsPage />} />
+            <Route path="/rooms/:roomId" element={<RoomDetailsPage />} />
             <Route path="/booking" element={<BookingPage />} />
+            <Route path="/contact" element={<ContactPage />} />
             <Route path="*" element={<HomePage />} />
           </Routes>
         </main>

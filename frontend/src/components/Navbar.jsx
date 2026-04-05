@@ -1,4 +1,4 @@
-import React, { useState, useContext } from 'react';
+import React, { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Link } from 'react-router-dom';
 import '../styles/navbar.less';
@@ -24,29 +24,41 @@ const Navbar = () => {
           <span className="logo-text">NgocLinh Hotel</span>
         </Link>
 
-        <div className="navbar-menu">
-          <Link to="/" className="nav-link">Home</Link>
-          <Link to="/rooms" className="nav-link">Rooms</Link>
-          <Link to="/booking" className="nav-link">Booking</Link>
-          <Link to="/reviews" className="nav-link">Reviews</Link>
-          <Link to="/contact" className="nav-link">Contact</Link>
+        <div className={`navbar-menu ${isMenuOpen ? 'open' : ''}`}>
+          <Link to="/" className="nav-link" onClick={() => setIsMenuOpen(false)}>
+            🏠 Home
+          </Link>
+          <Link to="/rooms" className="nav-link" onClick={() => setIsMenuOpen(false)}>
+            🏨 Rooms
+          </Link>
+          <Link to="/booking" className="nav-link" onClick={() => setIsMenuOpen(false)}>
+            📅 Booking
+          </Link>
+          <Link to="/contact" className="nav-link" onClick={() => setIsMenuOpen(false)}>
+            ✉️ Contact
+          </Link>
         </div>
 
         <div className="navbar-controls">
-          <button className="currency-badge">
+          <button className="currency-badge" title="Current Currency">
             {getCurrency()}
           </button>
-          <button className="language-toggle" onClick={toggleLanguage}>
+          <button className="language-toggle" onClick={toggleLanguage} title="Toggle Language">
             {i18n.language === 'en' ? 'VI' : 'EN'}
           </button>
-          <Link to="/admin" className="admin-link">Admin</Link>
+          <Link to="/admin/login" className="admin-link" title="Admin Panel">
+            🔐 Admin
+          </Link>
         </div>
 
-        <div className="hamburger" onClick={() => setIsMenuOpen(!isMenuOpen)}>
+        <button
+          className={`hamburger ${isMenuOpen ? 'open' : ''}`}
+          onClick={() => setIsMenuOpen(!isMenuOpen)}
+        >
           <span></span>
           <span></span>
           <span></span>
-        </div>
+        </button>
       </div>
     </nav>
   );
