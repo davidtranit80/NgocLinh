@@ -1,104 +1,68 @@
-import React, { useEffect, useState } from 'react';
-import { useTranslation } from 'react-i18next';
-import { useNavigate } from 'react-router-dom';
-import { roomService } from '../services/api';
-import RoomCard from '../components/RoomCard';
-import '../styles/pages/home.less';
+import { Link } from 'react-router-dom'
+import '../styles/pages/home.less'
 
-const HomePage = () => {
-  const { t, i18n } = useTranslation();
-  const navigate = useNavigate();
-  const [featuredRooms, setFeaturedRooms] = useState([]);
-  const [loading, setLoading] = useState(true);
+const AMENITIES = [
+  'Airport connectivity',
+  'Safety & security',
+  'Free Wi-Fi',
+  'Free parking',
+  '24-hour front desk',
+  'Airport transfer',
+  'Family room',
+  'Luggage storage',
+  'Breakfast takeaway service',
+  'Washing service'
+]
 
-  useEffect(() => {
-    fetchFeaturedRooms();
-  }, []);
+const GALLERY = [
+  { src: '/ngoclinh.jpeg', alt: 'Hotel Ngoc Linh storefront' },
+  { src: '/reception1.jpeg', alt: 'Reception desk' },
+  { src: '/parkinglots.jpeg', alt: 'Hotel entrance and parking' },
+  { src: '/facilities2.jpeg', alt: 'In-room TV and amenities' },
+  { src: '/toilet.jpeg', alt: 'Bathroom with hot/cold shower' },
+  { src: '/reception.jpeg', alt: 'Lobby' },
+]
 
-  const fetchFeaturedRooms = async () => {
-    try {
-      const response = await roomService.getAll({ limit: 3 });
-      setFeaturedRooms(response.data.results || response.data);
-    } catch (error) {
-      console.error('Error fetching rooms:', error);
-    } finally {
-      setLoading(false);
-    }
-  };
-
-  const handleBookRoom = (room) => {
-    navigate('/booking', { state: { selectedRoom: room } });
-  };
-
+function HomePage() {
   return (
-    <div className="home-page">
-      <section className="hero">
-        <div className="hero-content">
-          <h1>{t('home.welcome')}</h1>
-          <p>{t('home.description')}</p>
-          <button
-            className="cta-button"
-            onClick={() => navigate('/booking')}
-          >
-            {t('home.bookNow')}
-          </button>
-        </div>
+    <div className="page home-page">
+      <div className="hero" style={{ backgroundImage: "url('/steps.jpeg')" }}>
+        <h1>Ngoc Linh Hotel</h1>
+        <p>Urban comfort in the heart of Ho Chi Minh City — close to restaurants, offices, and the airport.</p>
+        <Link to="/booking" className="button">
+          Book Now
+        </Link>
+      </div>
+
+      <section className="section">
+        <h2>Why stay with us</h2>
+        <p>Comfortable rooms, a welcoming atmosphere, and clean, well-maintained equipment.</p>
+        <ul className="amenity-list">
+          {AMENITIES.map((amenity) => (
+            <li key={amenity}>{amenity}</li>
+          ))}
+        </ul>
       </section>
 
-      <section className="featured-rooms">
-        <div className="container">
-          <h2>{t('home.featuredRooms')}</h2>
-          {loading ? (
-            <p>{t('common.loading')}</p>
-          ) : (
-            <div className="rooms-grid">
-              {featuredRooms.map((room) => (
-                <RoomCard
-                  key={room.id}
-                  room={room}
-                  onBook={handleBookRoom}
-                />
-              ))}
-            </div>
-          )}
-        </div>
+      <section className="section">
+        <h2>Comfortable, safe rooms</h2>
+        <p>
+          10 double rooms and 5 single rooms, each with LED lighting and a hot/cold water shower. Choose an
+          overnight stay or book by the hour.
+        </p>
+        <Link to="/rooms">See our rooms</Link>
       </section>
 
-      <section className="about">
-        <div className="container">
-          <h2>About NgocLinh Hotel</h2>
-          <p>
-            NgocLinh Hotel offers a premium hospitality experience with luxurious rooms,
-            world-class service, and modern amenities designed for your comfort and convenience.
-          </p>
-        </div>
-      </section>
-
-      <section className="amenities">
-        <div className="container">
-          <h2>Our Services</h2>
-          <div className="amenities-grid">
-            <div className="amenity-item">
-              <h3>24/7 Front Desk</h3>
-              <p>Round-the-clock assistance</p>
-            </div>
-            <div className="amenity-item">
-              <h3>Free WiFi</h3>
-              <p>High-speed internet throughout</p>
-            </div>
-            <div className="amenity-item">
-              <h3>Room Service</h3>
-              <p>On-demand service available</p>
-            </div>
-            <div className="amenity-item">
-              <h3>Fitness Center</h3>
-              <p>Well-equipped gym facilities</p>
-            </div>
-          </div>
+      <section className="section">
+        <h2>Take a look around</h2>
+        <div className="gallery">
+          {GALLERY.map((photo) => (
+            <img key={photo.src} src={photo.src} alt={photo.alt} loading="lazy" />
+          ))}
         </div>
       </section>
     </div>
-  );
-};
+  )
+}
 
-export default HomePage;
+export default HomePage

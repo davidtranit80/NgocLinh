@@ -1,4 +1,4 @@
-name: Frontend Tests & Build
+name: Frontend Lint & Build
 
 on:
   pull_request:
@@ -7,26 +7,21 @@ on:
       - ".github/workflows/frontend-test.yml"
   push:
     branches:
-      - develop
       - main
     paths:
       - "frontend/**"
 
 jobs:
-  test-and-build:
+  lint-and-build:
     runs-on: ubuntu-latest
 
-    strategy:
-      matrix:
-        node-version: ["16.x"]
-
     steps:
-      - uses: actions/checkout@v3
+      - uses: actions/checkout@v4
 
-      - name: Use Node.js ${{ matrix.node-version }}
-        uses: actions/setup-node@v3
+      - name: Use Node.js 22.x
+        uses: actions/setup-node@v4
         with:
-          node-version: ${{ matrix.node-version }}
+          node-version: "22.x"
           cache: "npm"
           cache-dependency-path: "frontend/package-lock.json"
 
@@ -35,31 +30,22 @@ jobs:
           cd frontend
           npm ci
 
-      - name: Run ESLint
+      - name: Lint
         run: |
           cd frontend
-          npx eslint src/ --max-warnings 0
-        continue-on-error: true
-
-      - name: Run tests
-        run: |
-          cd frontend
-          npm test -- --coverage --watchAll=false
-        env:
-          CI: true
-        continue-on-error: true
+          npm run lint
 
       - name: Build
         run: |
           cd frontend
           npm run build
         env:
-          REACT_APP_API_URL: "http://localhost:8000"
+          VITE_API_URL: "http://localhost:8000/api"
 
       - name: Upload build artifacts
-        uses: actions/upload-artifact@v3
+        uses: actions/upload-artifact@v4
         with:
           name: frontend-build
-          path: frontend/build
+          path: frontend/dist
           retention-days: 7
         if: success()

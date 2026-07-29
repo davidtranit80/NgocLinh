@@ -1,290 +1,172 @@
-import React, { useState, useEffect } from 'react';
-import { useTranslation } from 'react-i18next';
-import { useLocation, useNavigate } from 'react-router-dom';
-import { bookingService, roomService, exchangeRateService } from '../services/api';
-import '../styles/pages/booking.less';
+import { useState } from 'react'
+import { useSearchParams } from 'react-router-dom'
+import { createBooking } from '../services/api'
+import '../styles/pages/booking.less'
 
-const BookingPage = () => {
-  const { t, i18n } = useTranslation();
-  const navigate = useNavigate();
-  const location = useLocation();
-  const [formData, setFormData] = useState({
+const CHECKIN_TIME = '14:00'
+const CHECKOUT_TIME = '12:00'
+
+function BookingPage() {
+  const [searchParams] = useSearchParams()
+  const [form, setForm] = useState({
     guest_name: '',
-    guest_email: '',
     guest_phone: '',
-    room_type: location.state?.selectedRoom?.room_type || 'double',
-    room_count: 1,
+    guest_email: '',
+    room_type: searchParams.get('type') === 'single' ? 'single' : 'double',
+    stay_type: 'overnight',
     check_in_date: '',
     check_out_date: '',
-    rent_type: 'full_day',
-    check_in_time: '14:00',
-    duration_hours: 1,
-    language_preference: i18n.language,
-    notes: '',
-  });
+    start_time: '',
+    hours: 2,
+    extra_bed: false,
+    guest_count: 1,
+  })
+  const [submitting, setSubmitting] = useState(false)
+  const [confirmation, setConfirmation] = useState(null)
+  const [error, setError] = useState(null)
 
-  const [availableRooms, setAvailableRooms] = useState([]);
-  const [exchangeRate, setExchangeRate] = useState(25000);
-  const [totalPrice, setTotalPrice] = useState(0);
-  const [loading, setLoading] = useState(false);
-  const [bookingConfirmed, setBookingConfirmed] = useState(false);
-  const [confirmationData, setConfirmationData] = useState(null);
-
-  useEffect(() => {
-    fetchExchangeRate();
-  }, []);
-
-  useEffect(() => {
-    if (formData.check_in_date && formData.check_out_date) {
-      checkAvailability();
-      calculatePrice();
-    }
-  }, [formData.check_in_date, formData.check_out_date, formData.room_count, formData.rent_type]);
-
-  const fetchExchangeRate = async () => {
-    try {
-      const response = await exchangeRateService.getAll();
-      const usdToVnd = response.data.find(
-        (rate) => rate.from_currency === 'USD' && rate.to_currency === 'VND'
-      );
-      if (usdToVnd) {
-        setExchangeRate(usdToVnd.rate);
-      }
-    } catch (error) {
-      console.error('Error fetching exchange rate:', error);
-    }
-  };
-
-  const checkAvailability = async () => {
-    try {
-      const response = await roomService.getAvailability(
-        formData.check_in_date,
-        formData.check_out_date,
-        formData.room_type
-      );
-      setAvailableRooms(response.data);
-    } catch (error) {
-      console.error('Error checking availability:', error);
-    }
-  };
-
-  const calculatePrice = () => {
-    const checkIn = new Date(formData.check_in_date);
-    const checkOut = new Date(formData.check_out_date);
-    let nights = (checkOut - checkIn) / (1000 * 60 * 60 * 24);
-
-    if (formData.rent_type === 'hourly') {
-      nights = formData.duration_hours / 24;
-    }
-
-    const pricePerNight = 100; // Base price in USD
-    let totalUSD = pricePerNight * nights * formData.room_count;
-    const total = i18n.language === 'en' ? totalUSD : totalUSD * exchangeRate;
-    setTotalPrice(Math.round(total));
-  };
-
-  const handleInputChange = (e) => {
-    const { name, value } = e.target;
-    setFormData((prev) => ({
-      ...prev,
-      [name]: value,
-      language_preference: i18n.language,
-    }));
-  };
+  const update = (field) => (e) => {
+    const value = e.target.type === 'checkbox' ? e.target.checked : e.target.value
+    setForm((f) => ({ ...f, [field]: value }))
+  }
 
   const handleSubmit = async (e) => {
-    e.preventDefault();
+    e.preventDefault()
+    setError(null)
 
-    if (!formData.guest_name || !formData.guest_email || !formData.guest_phone) {
-      alert('Please fill in all required fields');
-      return;
+    let start_datetime
+    let end_datetime
+    if (form.stay_type === 'overnight') {
+      if (!form.check_in_date || !form.check_out_date) {
+        setError('Please choose check-in and check-out dates.')
+        return
+      }
+      start_datetime = `${form.check_in_date}T${CHECKIN_TIME}:00`
+      end_datetime = `${form.check_out_date}T${CHECKOUT_TIME}:00`
+    } else {
+      if (!form.start_time) {
+        setError('Please choose a start time.')
+        return
+      }
+      start_datetime = form.start_time
+      end_datetime = new Date(
+        new Date(form.start_time).getTime() + Number(form.hours) * 60 * 60 * 1000
+      ).toISOString()
     }
 
-    setLoading(true);
-
+    setSubmitting(true)
     try {
-      const response = await bookingService.create(formData);
-      setConfirmationData(response.data);
-      setBookingConfirmed(true);
-    } catch (error) {
-      console.error('Booking error:', error);
-      alert('Error creating booking. Please try again.');
+      const booking = await createBooking({
+        guest_name: form.guest_name,
+        guest_phone: form.guest_phone,
+        guest_email: form.guest_email,
+        room_type: form.room_type,
+        stay_type: form.stay_type,
+        start_datetime,
+        end_datetime,
+        extra_bed: form.room_type === 'double' && form.stay_type === 'overnight' ? form.extra_bed : false,
+        guest_count: Number(form.guest_count),
+      })
+      setConfirmation(booking)
+    } catch {
+      setError('Something went wrong submitting your booking. Please try again.')
     } finally {
-      setLoading(false);
+      setSubmitting(false)
     }
-  };
+  }
 
-  if (bookingConfirmed && confirmationData) {
+  if (confirmation) {
     return (
-      <div className="booking-confirmation">
-        <div className="confirmation-card">
-          <h1 className="success-title">{t('booking.bookingConfirmed')}</h1>
-          <div className="confirmation-details">
-            <p><strong>{t('booking.confirmationNumber')}:</strong> {confirmationData.confirmation_number}</p>
-            <p><strong>Guest:</strong> {confirmationData.guest.name}</p>
-            <p><strong>Email:</strong> {confirmationData.guest.email}</p>
-            <p><strong>Phone:</strong> {confirmationData.guest.phone}</p>
-            <p><strong>{t('booking.checkInDate')}:</strong> {confirmationData.check_in_date}</p>
-            <p><strong>{t('booking.checkOutDate')}:</strong> {confirmationData.check_out_date}</p>
-            <p><strong>{t('booking.totalPrice')}:</strong> {confirmationData.total_price} {confirmationData.currency}</p>
-          </div>
-          <button
-            className="back-home-btn"
-            onClick={() => navigate('/')}
-          >
-            Back to Home
-          </button>
-        </div>
+      <div className="page booking-page">
+        <h1>Booking request received</h1>
+        <p>
+          Thank you, {confirmation.guest_name}. We've received your booking request and will contact you shortly
+          to confirm. Payment is collected at check-in.
+        </p>
       </div>
-    );
+    )
   }
 
   return (
-    <div className="booking-page">
-      <div className="container">
-        <h1>{t('booking.title')}</h1>
+    <div className="page booking-page">
+      <h1>Book Your Stay</h1>
+      <form onSubmit={handleSubmit} className="booking-form">
+        <label>
+          Full name
+          <input required value={form.guest_name} onChange={update('guest_name')} />
+        </label>
+        <label>
+          Phone number
+          <input required value={form.guest_phone} onChange={update('guest_phone')} />
+        </label>
+        <label>
+          Email (optional)
+          <input type="email" value={form.guest_email} onChange={update('guest_email')} />
+        </label>
+        <label>
+          Room type
+          <select value={form.room_type} onChange={update('room_type')}>
+            <option value="double">Double Room</option>
+            <option value="single">Single Room</option>
+          </select>
+        </label>
+        <label>
+          Stay type
+          <select value={form.stay_type} onChange={update('stay_type')}>
+            <option value="overnight">Overnight</option>
+            <option value="hourly">Hourly</option>
+          </select>
+        </label>
 
-        <form className="booking-form" onSubmit={handleSubmit}>
-          <section className="form-section">
-            <h2>{t('booking.guestInformation')}</h2>
-            <input
-              type="text"
-              name="guest_name"
-              placeholder={t('booking.name')}
-              value={formData.guest_name}
-              onChange={handleInputChange}
-              required
-            />
-            <input
-              type="email"
-              name="guest_email"
-              placeholder={t('booking.email')}
-              value={formData.guest_email}
-              onChange={handleInputChange}
-              required
-            />
-            <input
-              type="tel"
-              name="guest_phone"
-              placeholder={t('booking.phone')}
-              value={formData.guest_phone}
-              onChange={handleInputChange}
-              required
-            />
-          </section>
+        {form.stay_type === 'overnight' ? (
+          <>
+            <label>
+              Check-in date
+              <input type="date" required value={form.check_in_date} onChange={update('check_in_date')} />
+            </label>
+            <label>
+              Check-out date
+              <input type="date" required value={form.check_out_date} onChange={update('check_out_date')} />
+            </label>
+          </>
+        ) : (
+          <>
+            <label>
+              Start time
+              <input
+                type="datetime-local"
+                required
+                value={form.start_time}
+                onChange={update('start_time')}
+              />
+            </label>
+            <label>
+              Duration (hours)
+              <input type="number" min="1" required value={form.hours} onChange={update('hours')} />
+            </label>
+          </>
+        )}
 
-          <section className="form-section">
-            <h2>{t('booking.roomSelection')}</h2>
-            <select
-              name="room_type"
-              value={formData.room_type}
-              onChange={handleInputChange}
-            >
-              <option value="single">Single Room</option>
-              <option value="double">Double Room</option>
-              <option value="suite">Suite</option>
-              <option value="deluxe">Deluxe Suite</option>
-              <option value="presidential">Presidential Suite</option>
-            </select>
+        {form.room_type === 'double' && form.stay_type === 'overnight' && (
+          <label className="booking-form__checkbox">
+            <input type="checkbox" checked={form.extra_bed} onChange={update('extra_bed')} />
+            Add extra bed (+50,000 VND, overnight stays only)
+          </label>
+        )}
 
-            <input
-              type="date"
-              name="check_in_date"
-              value={formData.check_in_date}
-              onChange={handleInputChange}
-              required
-            />
-            <input
-              type="date"
-              name="check_out_date"
-              value={formData.check_out_date}
-              onChange={handleInputChange}
-              required
-            />
+        <label>
+          Number of guests
+          <input type="number" min="1" required value={form.guest_count} onChange={update('guest_count')} />
+        </label>
 
-            <div className="rent-type-group">
-              <label>
-                <input
-                  type="radio"
-                  name="rent_type"
-                  value="full_day"
-                  checked={formData.rent_type === 'full_day'}
-                  onChange={handleInputChange}
-                />
-                {t('booking.fullDay')}
-              </label>
-              <label>
-                <input
-                  type="radio"
-                  name="rent_type"
-                  value="hourly"
-                  checked={formData.rent_type === 'hourly'}
-                  onChange={handleInputChange}
-                />
-                {t('booking.hourly')}
-              </label>
-            </div>
+        {error && <p className="error">{error}</p>}
 
-            {formData.rent_type === 'hourly' && (
-              <>
-                <input
-                  type="time"
-                  name="check_in_time"
-                  value={formData.check_in_time}
-                  onChange={handleInputChange}
-                />
-                <input
-                  type="number"
-                  name="duration_hours"
-                  min="1"
-                  value={formData.duration_hours}
-                  onChange={handleInputChange}
-                  placeholder={t('booking.durationHours')}
-                />
-              </>
-            )}
-
-            <input
-              type="number"
-              name="room_count"
-              min="1"
-              value={formData.room_count}
-              onChange={handleInputChange}
-              placeholder={t('booking.roomCount')}
-            />
-          </section>
-
-          <section className="form-section">
-            <h2>Additional Information</h2>
-            <textarea
-              name="notes"
-              value={formData.notes}
-              onChange={handleInputChange}
-              placeholder={t('booking.notes')}
-              rows="4"
-            ></textarea>
-          </section>
-
-          <section className="price-summary">
-            <h3>{t('booking.totalPrice')}</h3>
-            <div className="price-display">
-              <span className="amount">
-                {totalPrice} {i18n.language === 'en' ? 'USD' : 'VND'}
-              </span>
-            </div>
-          </section>
-
-          <button
-            type="submit"
-            className="submit-btn"
-            disabled={loading}
-          >
-            {loading ? t('common.loading') : t('booking.confirmBooking')}
-          </button>
-        </form>
-      </div>
+        <button type="submit" className="button" disabled={submitting}>
+          {submitting ? 'Submitting…' : 'Submit Booking Request'}
+        </button>
+      </form>
     </div>
-  );
-};
+  )
+}
 
-export default BookingPage;
+export default BookingPage

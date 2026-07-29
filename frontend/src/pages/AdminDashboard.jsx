@@ -1,165 +1,232 @@
-import React, { useState, useEffect } from 'react';
-import { useNavigate } from 'react-router-dom';
-import { useTranslation } from 'react-i18next';
-import '../styles/admin/dashboard.less';
+import { useEffect, useState } from 'react'
+import { Link, useNavigate } from 'react-router-dom'
+import { createRoom, deleteRoom, getHotelInfo, getRooms, updateHotelInfo, updateRoom } from '../services/api'
+import '../styles/admin/dashboard.less'
 
-export default function AdminDashboard() {
-  const { t } = useTranslation();
-  const navigate = useNavigate();
-  const [stats, setStats] = useState({
-    totalBookings: 0,
-    activeBookings: 0,
-    totalRooms: 0,
-    totalGuests: 0,
-  });
-  const [sidebarOpen, setSidebarOpen] = useState(true);
+const NEW_ROOM_DEFAULTS = {
+  room_number: '',
+  room_type: 'double',
+  price_per_night: 600000,
+  price_per_hour: 100000,
+  extra_bed_price: 50000,
+}
+
+function AdminDashboard() {
+  const navigate = useNavigate()
+  const [rooms, setRooms] = useState([])
+  const [info, setInfo] = useState(null)
+  const [savingRoomId, setSavingRoomId] = useState(null)
+  const [savingInfo, setSavingInfo] = useState(false)
+  const [newRoom, setNewRoom] = useState(NEW_ROOM_DEFAULTS)
+  const [creating, setCreating] = useState(false)
+
+  const loadRooms = () => getRooms().then(setRooms)
 
   useEffect(() => {
-    // Check if admin is logged in
-    const adminToken = localStorage.getItem('adminToken');
-    if (!adminToken) {
-      navigate('/admin/login');
-    }
-  }, [navigate]);
+    loadRooms()
+    getHotelInfo().then(setInfo)
+  }, [])
 
-  const handleLogout = () => {
-    localStorage.removeItem('adminToken');
-    localStorage.removeItem('adminEmail');
-    navigate('/admin/login');
-  };
+  const handleCreateRoom = async (e) => {
+    e.preventDefault()
+    setCreating(true)
+    try {
+      await createRoom(newRoom)
+      setNewRoom(NEW_ROOM_DEFAULTS)
+      await loadRooms()
+    } finally {
+      setCreating(false)
+    }
+  }
+
+  const handleDeleteRoom = async (room) => {
+    if (!window.confirm(`Delete room ${room.room_number}?`)) return
+    await deleteRoom(room.id)
+    setRooms((rs) => rs.filter((r) => r.id !== room.id))
+  }
+
+  const logout = () => {
+    localStorage.removeItem('adminToken')
+    navigate('/admin/login')
+  }
+
+  const handleRoomChange = (room, field, value) => {
+    setRooms((rs) => rs.map((r) => (r.id === room.id ? { ...r, [field]: value } : r)))
+  }
+
+  const saveRoom = async (room) => {
+    setSavingRoomId(room.id)
+    try {
+      await updateRoom(room.id, {
+        price_per_night: room.price_per_night,
+        price_per_hour: room.price_per_hour,
+        extra_bed_price: room.extra_bed_price || null,
+        amenities: room.amenities,
+        description: room.description,
+        photo_url: room.photo_url,
+        is_active: room.is_active,
+      })
+    } finally {
+      setSavingRoomId(null)
+    }
+  }
+
+  const saveInfo = async (e) => {
+    e.preventDefault()
+    setSavingInfo(true)
+    try {
+      const saved = await updateHotelInfo(info)
+      setInfo(saved)
+    } finally {
+      setSavingInfo(false)
+    }
+  }
 
   return (
-    <div className="admin-dashboard">
-      <aside className={`sidebar ${sidebarOpen ? 'open' : 'collapsed'}`}>
-        <div className="sidebar-header">
-          <h2>NgocLinh Admin</h2>
-          <button
-            className="toggle-btn"
-            onClick={() => setSidebarOpen(!sidebarOpen)}
-          >
-            ☰
+    <div className="page admin-dashboard">
+      <nav className="admin-nav">
+        <span>Rooms</span>
+        <Link to="/admin/bookings">Bookings</Link>
+        <button onClick={logout}>Log Out</button>
+      </nav>
+
+      <h1>Manage Rooms</h1>
+      <table className="admin-table">
+        <thead>
+          <tr>
+            <th>Room</th>
+            <th>Type</th>
+            <th>Price/Night</th>
+            <th>Price/Hour</th>
+            <th>Extra Bed</th>
+            <th>Active</th>
+            <th></th>
+          </tr>
+        </thead>
+        <tbody>
+          {rooms.map((room) => (
+            <tr key={room.id}>
+              <td>{room.room_number}</td>
+              <td>{room.room_type}</td>
+              <td>
+                <input
+                  type="number"
+                  value={room.price_per_night}
+                  onChange={(e) => handleRoomChange(room, 'price_per_night', e.target.value)}
+                />
+              </td>
+              <td>
+                <input
+                  type="number"
+                  value={room.price_per_hour}
+                  onChange={(e) => handleRoomChange(room, 'price_per_hour', e.target.value)}
+                />
+              </td>
+              <td>
+                <input
+                  type="number"
+                  value={room.extra_bed_price || ''}
+                  onChange={(e) => handleRoomChange(room, 'extra_bed_price', e.target.value)}
+                  disabled={room.room_type !== 'double'}
+                />
+              </td>
+              <td>
+                <input
+                  type="checkbox"
+                  checked={room.is_active}
+                  onChange={(e) => handleRoomChange(room, 'is_active', e.target.checked)}
+                />
+              </td>
+              <td>
+                <button onClick={() => saveRoom(room)} disabled={savingRoomId === room.id}>
+                  {savingRoomId === room.id ? 'Saving…' : 'Save'}
+                </button>
+                <button onClick={() => handleDeleteRoom(room)}>Delete</button>
+              </td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+
+      <form onSubmit={handleCreateRoom} className="admin-add-room-form">
+        <input
+          placeholder="Room number"
+          required
+          value={newRoom.room_number}
+          onChange={(e) => setNewRoom({ ...newRoom, room_number: e.target.value })}
+        />
+        <select
+          value={newRoom.room_type}
+          onChange={(e) => setNewRoom({ ...newRoom, room_type: e.target.value })}
+        >
+          <option value="double">Double</option>
+          <option value="single">Single</option>
+        </select>
+        <input
+          type="number"
+          placeholder="Price/night"
+          required
+          value={newRoom.price_per_night}
+          onChange={(e) => setNewRoom({ ...newRoom, price_per_night: e.target.value })}
+        />
+        <input
+          type="number"
+          placeholder="Price/hour"
+          required
+          value={newRoom.price_per_hour}
+          onChange={(e) => setNewRoom({ ...newRoom, price_per_hour: e.target.value })}
+        />
+        <button type="submit" disabled={creating}>
+          {creating ? 'Adding…' : 'Add Room'}
+        </button>
+      </form>
+
+      <h2>Hotel Info</h2>
+      {info && (
+        <form onSubmit={saveInfo} className="admin-info-form">
+          <label>
+            Name
+            <input value={info.name} onChange={(e) => setInfo({ ...info, name: e.target.value })} />
+          </label>
+          <label>
+            Address
+            <input value={info.address} onChange={(e) => setInfo({ ...info, address: e.target.value })} />
+          </label>
+          <label>
+            Phone
+            <input value={info.phone} onChange={(e) => setInfo({ ...info, phone: e.target.value })} />
+          </label>
+          <label>
+            Email
+            <input value={info.email} onChange={(e) => setInfo({ ...info, email: e.target.value })} />
+          </label>
+          <label>
+            Description
+            <textarea value={info.description} onChange={(e) => setInfo({ ...info, description: e.target.value })} />
+          </label>
+          <label>
+            Check-in time
+            <input
+              type="time"
+              value={info.checkin_time}
+              onChange={(e) => setInfo({ ...info, checkin_time: e.target.value })}
+            />
+          </label>
+          <label>
+            Check-out time
+            <input
+              type="time"
+              value={info.checkout_time}
+              onChange={(e) => setInfo({ ...info, checkout_time: e.target.value })}
+            />
+          </label>
+          <button type="submit" disabled={savingInfo}>
+            {savingInfo ? 'Saving…' : 'Save Hotel Info'}
           </button>
-        </div>
-
-        <nav className="sidebar-nav">
-          <a href="/admin/dashboard" className="nav-item active">
-            📊 {t('dashboard')}
-          </a>
-          <a href="/admin/bookings" className="nav-item">
-            📅 {t('bookings_management')}
-          </a>
-          <a href="/admin/rooms" className="nav-item">
-            🏨 {t('rooms_and_pricing')}
-          </a>
-          <a href="/admin/pricing" className="nav-item">
-            💰 {t('pricing_rules')}
-          </a>
-          <a href="/admin/exchange-rates" className="nav-item">
-            💵 {t('exchange_rates')}
-          </a>
-          <a href="/admin/room-service" className="nav-item">
-            🔔 {t('room_service_alerts')}
-          </a>
-          <a href="/admin/reviews" className="nav-item">
-            ⭐ {t('reviews_moderation')}
-          </a>
-          <a href="/admin/analytics" className="nav-item">
-            📈 {t('analytics')}
-          </a>
-        </nav>
-
-        <div className="sidebar-footer">
-          <button className="logout-btn" onClick={handleLogout}>
-            {t('logout')}
-          </button>
-        </div>
-      </aside>
-
-      <main className="admin-content">
-        <header className="admin-header">
-          <h1>{t('admin_dashboard')}</h1>
-          <div className="header-controls">
-            <span className="admin-email">{localStorage.getItem('adminEmail')}</span>
-            <button className="btn-logout" onClick={handleLogout}>
-              {t('logout')}
-            </button>
-          </div>
-        </header>
-
-        <div className="dashboard-content">
-          <section className="stats-grid">
-            <div className="stat-card">
-              <div className="stat-icon">📅</div>
-              <div className="stat-info">
-                <h3>{t('total_bookings')}</h3>
-                <p className="stat-number">{stats.totalBookings}</p>
-              </div>
-            </div>
-
-            <div className="stat-card">
-              <div className="stat-icon">✅</div>
-              <div className="stat-info">
-                <h3>{t('active_bookings')}</h3>
-                <p className="stat-number">{stats.activeBookings}</p>
-              </div>
-            </div>
-
-            <div className="stat-card">
-              <div className="stat-icon">🏨</div>
-              <div className="stat-info">
-                <h3>{t('total_rooms')}</h3>
-                <p className="stat-number">{stats.totalRooms}</p>
-              </div>
-            </div>
-
-            <div className="stat-card">
-              <div className="stat-icon">👥</div>
-              <div className="stat-info">
-                <h3>{t('total_guests')}</h3>
-                <p className="stat-number">{stats.totalGuests}</p>
-              </div>
-            </div>
-          </section>
-
-          <div className="dashboard-grid">
-            <section className="dashboard-section">
-              <h2>{t('quick_actions')}</h2>
-              <div className="action-buttons">
-                <a href="/admin/bookings" className="action-btn">
-                  ➕ {t('new_booking')}
-                </a>
-                <a href="/admin/rooms" className="action-btn">
-                  ➕ {t('add_room')}
-                </a>
-                <a href="/admin/pricing" className="action-btn">
-                  ➕ {t('add_pricing_rule')}
-                </a>
-              </div>
-            </section>
-
-            <section className="dashboard-section">
-              <h2>{t('recent_bookings')}</h2>
-              <div className="placeholder">
-                <p>{t('loading')}...</p>
-              </div>
-            </section>
-
-            <section className="dashboard-section">
-              <h2>{t('pending_requests')}</h2>
-              <div className="placeholder">
-                <p>{t('no_pending_requests')}</p>
-              </div>
-            </section>
-
-            <section className="dashboard-section">
-              <h2>{t('occupancy_rate')}</h2>
-              <div className="placeholder">
-                <p>{t('calculating')}...</p>
-              </div>
-            </section>
-          </div>
-        </div>
-      </main>
+        </form>
+      )}
     </div>
-  );
+  )
 }
+
+export default AdminDashboard

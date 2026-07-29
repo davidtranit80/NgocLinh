@@ -1,112 +1,26 @@
-// Admin Login Page Styles
 @import '../variables.less';
-@import '../mixins.less';
 
-.admin-login-page {
-  .flex-center();
-  min-height: 100vh;
-  background: linear-gradient(135deg, @primary-color, @secondary-color);
-  padding: @spacing-lg;
+.admin-login-form {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  max-width: 320px;
 
-  .login-container {
-    width: 100%;
-    max-width: 420px;
+  label {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    font-weight: 600;
   }
 
-  .login-card {
-    background: white;
-    padding: @spacing-xl;
-    border-radius: @border-radius;
-    box-shadow: @shadow-lg;
-    animation: slideUp 0.3s ease;
+  input {
+    padding: 8px 10px;
+    border: 1px solid @color-border;
+    border-radius: @radius;
+    font: inherit;
   }
 
-  .login-title {
-    font-size: @font-size-xl;
-    color: @primary-color;
-    margin-bottom: @spacing-md;
-    text-align: center;
-  }
-
-  .login-subtitle {
-    text-align: center;
-    color: @text-secondary;
-    margin-bottom: @spacing-lg;
-  }
-
-  .error-message {
-    background: #fee;
-    color: @danger-color;
-    padding: @spacing-md;
-    border-radius: @border-radius;
-    margin-bottom: @spacing-md;
-    border-left: 4px solid @danger-color;
-  }
-
-  .login-form {
-    .form-group {
-      margin-bottom: @spacing-lg;
-
-      label {
-        display: block;
-        margin-bottom: @spacing-sm;
-        font-weight: 600;
-        color: @text-primary;
-      }
-
-      input {
-        width: 100%;
-        padding: @spacing-sm @spacing-md;
-        border: 1px solid #ddd;
-        border-radius: @border-radius;
-        font-size: @font-size-base;
-        transition: all 0.3s ease;
-
-        &:focus {
-          outline: none;
-          border-color: @primary-color;
-          box-shadow: 0 0 0 3px rgba(44, 62, 80, 0.1);
-        }
-
-        &:disabled {
-          background: #f5f5f5;
-          cursor: not-allowed;
-        }
-      }
-    }
-
-    .btn {
-      width: 100%;
-      padding: @spacing-md;
-      font-size: @font-size-base;
-      font-weight: 600;
-    }
-  }
-
-  .login-help {
-    text-align: center;
-    color: @text-secondary;
-    margin-top: @spacing-lg;
-    font-size: @font-size-sm;
-
-    a {
-      color: @primary-color;
-      text-decoration: none;
-
-      &:hover {
-        text-decoration: underline;
-      }
-    }
-  }
-
-  @keyframes slideUp {
-    from {
-      opacity: 0;
-      transform: translateY(20px);
-    }
-    to {
-      opacity: 1;
-      transform: translateY(0);
-    }
+  .error {
+    color: #b03030;
   }
 }

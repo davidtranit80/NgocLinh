@@ -1,45 +1,32 @@
-import React from 'react';
-import { useTranslation } from 'react-i18next';
-import '../styles/room-card.less';
+import { Link } from 'react-router-dom'
+import '../styles/room-card.less'
 
-const RoomCard = ({ room, onBook }) => {
-  const { i18n } = useTranslation();
+const TYPE_LABEL = { double: 'Double Room', single: 'Single Room' }
 
-  const formatPrice = (price) => {
-    const multiplier = i18n.language === 'en' ? 1 : 25000;
-    const formattedPrice = (price * multiplier).toFixed(0);
-    const currency = i18n.language === 'en' ? 'USD' : 'VND';
-    return `${formattedPrice} ${currency}`;
-  };
+function formatVnd(amount) {
+  return `${Number(amount).toLocaleString('vi-VN')} VND`
+}
 
+function RoomCard({ room }) {
   return (
     <div className="room-card">
-      {room.image && (
-        <img src={room.image} alt={room.room_number} className="room-image" />
-      )}
-      <div className="room-info">
-        <h3>{room.room_number}</h3>
-        <p className="room-type">{room.get_room_type_display || room.room_type}</p>
-        <p className="capacity">Capacity: {room.capacity} guests</p>
-        <div className="amenities">
-          {room.amenities && room.amenities.map((amenity) => (
-            <span key={amenity.id} className="amenity-tag">
-              {amenity.name}
-            </span>
-          ))}
-        </div>
-        <div className="room-footer">
-          <span className="price">{formatPrice(room.price_base)}</span>
-          <button
-            className="book-btn"
-            onClick={() => onBook(room)}
-          >
-            Book
-          </button>
+      {room.photo_url && <img className="room-card__photo" src={room.photo_url} alt={TYPE_LABEL[room.room_type]} />}
+      <div className="room-card__body">
+        <h3>{TYPE_LABEL[room.room_type] || room.room_type}</h3>
+        <p className="room-card__price">
+          {formatVnd(room.price_per_night)} / night · {formatVnd(room.price_per_hour)} / hour
+        </p>
+        <p className="room-card__amenities">{room.amenities}</p>
+        <p className="room-card__availability">{room.available_rooms} of {room.total_rooms} available</p>
+        <div className="room-card__actions">
+          <Link to={`/rooms/${room.room_type}`}>View Details</Link>
+          <Link to={`/booking?type=${room.room_type}`} className="room-card__cta">
+            Book Now
+          </Link>
         </div>
       </div>
     </div>
-  );
-};
+  )
+}
 
-export default RoomCard;
+export default RoomCard

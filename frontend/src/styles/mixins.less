@@ -1,119 +1,23 @@
-/* ===========================
-   MIXINS
-   =========================== */
-
-// Flexbox
-.flex-center {
-  display: flex;
-  align-items: center;
-  justify-content: center;
+.card {
+  background: @color-surface;
+  border: 1px solid @color-border;
+  border-radius: @radius;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.06);
 }
 
-.flex-between {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-}
-
-.flex-column {
-  display: flex;
-  flex-direction: column;
-}
-
-// Text
-.text-truncate {
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
-}
-
-.text-ellipsis {
-  display: -webkit-box;
-  -webkit-line-clamp: 2;
-  -webkit-box-orient: vertical;
-  overflow: hidden;
-}
-
-// Buttons
-.button-reset {
+.button {
+  display: inline-block;
+  padding: 10px 20px;
+  border-radius: @radius;
   border: none;
-  background: none;
-  padding: 0;
+  background: @color-primary;
+  color: #fff;
+  font-weight: 600;
   cursor: pointer;
-  font-family: inherit;
-
-  &:focus {
-    outline: none;
-  }
-}
-
-.button-primary {
-  background-color: @secondary-color;
-  color: @white;
-  padding: @spacing-md @spacing-lg;
-  border: none;
-  border-radius: @border-radius-md;
-  font-size: @font-size-md;
-  font-weight: @font-weight-semi-bold;
-  cursor: pointer;
-  transition: background-color @transition-default;
+  text-decoration: none;
+  text-align: center;
 
   &:hover {
-    background-color: darken(@secondary-color, 10%);
+    background: @color-primary-dark;
   }
-
-  &:disabled {
-    opacity: 0.5;
-    cursor: not-allowed;
-  }
-}
-
-// Responsive
-.mobile-only {
-  @media (min-width: @tablet) {
-    display: none !important;
-  }
-}
-
-.desktop-only {
-  @media (max-width: @tablet - 1px) {
-    display: none !important;
-  }
-}
-
-// Containers
-.container {
-  max-width: 1200px;
-  margin: 0 auto;
-  padding: 0 @spacing-md;
-
-  @media (max-width: @desktop) {
-    padding: 0 @spacing-lg;
-  }
-
-  @media (max-width: @tablet) {
-    padding: 0 @spacing-md;
-  }
-}
-
-// Gradients
-.gradient-primary {
-  background: linear-gradient(135deg, @primary-color, darken(@primary-color, 10%));
-}
-
-.gradient-secondary {
-  background: linear-gradient(135deg, @secondary-color, darken(@secondary-color, 10%));
-}
-
-// Shadows
-.shadow-sm {
-  box-shadow: @shadow-sm;
-}
-
-.shadow-md {
-  box-shadow: @shadow-md;
-}
-
-.shadow-lg {
-  box-shadow: @shadow-lg;
 }

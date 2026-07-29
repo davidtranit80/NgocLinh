@@ -1,93 +1,50 @@
-/* ===========================
-   ROOM CARD STYLES
-   =========================== */
-
-@import '../variables.less';
+@import './variables.less';
+@import './mixins.less';
 
 .room-card {
-  background: @white;
-  border-radius: @border-radius-lg;
+  .card();
   overflow: hidden;
-  box-shadow: @shadow-md;
-  transition: transform @transition-default, box-shadow @transition-default;
+  display: flex;
+  flex-direction: column;
 
-  &:hover {
-    transform: translateY(-5px);
-    box-shadow: @shadow-lg;
+  &__photo {
+    width: 100%;
+    height: 180px;
+    object-fit: cover;
   }
-}
 
-.room-image {
-  width: 100%;
-  height: 250px;
-  object-fit: cover;
-  display: block;
-}
+  &__body {
+    padding: @spacing;
+  }
 
-.room-info {
-  padding: @spacing-lg;
-}
+  &__price {
+    color: @color-primary;
+    font-weight: 600;
+  }
 
-.room-info h3 {
-  font-size: @font-size-lg;
-  margin-bottom: @spacing-sm;
-  color: @primary-color;
-}
+  &__amenities {
+    color: @color-text-muted;
+    font-size: 0.9rem;
+  }
 
-.room-type {
-  color: @secondary-color;
-  font-weight: @font-weight-semi-bold;
-  margin-bottom: @spacing-sm;
-  font-size: @font-size-sm;
-}
+  &__availability {
+    font-size: 0.85rem;
+    color: @color-text-muted;
+  }
 
-.capacity {
-  color: @text-light;
-  font-size: @font-size-sm;
-  margin-bottom: @spacing-md;
-}
+  &__actions {
+    display: flex;
+    gap: 12px;
+    margin-top: 12px;
 
-.amenities {
-  display: flex;
-  flex-wrap: wrap;
-  gap: @spacing-sm;
-  margin-bottom: @spacing-lg;
-}
+    a:not(.room-card__cta) {
+      color: @color-primary;
+      text-decoration: none;
+      font-weight: 600;
+    }
+  }
 
-.amenity-tag {
-  background-color: @light-bg;
-  color: @text-dark;
-  padding: @spacing-xs @spacing-sm;
-  border-radius: @border-radius-sm;
-  font-size: @font-size-xs;
-  display: inline-block;
-}
-
-.room-footer {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  border-top: 1px solid @border-color;
-  padding-top: @spacing-md;
-}
-
-.price {
-  font-size: @font-size-lg;
-  font-weight: @font-weight-bold;
-  color: @secondary-color;
-}
-
-.book-btn {
-  background-color: @secondary-color;
-  color: @white;
-  border: none;
-  padding: @spacing-sm @spacing-lg;
-  border-radius: @border-radius-md;
-  font-weight: @font-weight-semi-bold;
-  cursor: pointer;
-  transition: background-color @transition-default;
-
-  &:hover {
-    background-color: darken(@secondary-color, 10%);
+  &__cta {
+    .button();
   }
 }
